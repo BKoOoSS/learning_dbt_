@@ -1,0 +1,25 @@
+order_id,customer_id,order_date,status,payment_method,shipping_city
+1001,1,2024-01-15,completed,credit_card,İstanbul
+1002,2,2024-01-19,completed,debit_card,Ankara
+1003,1,2024-02-03,completed,credit_card,İstanbul
+1004,3,2024-02-08,cancelled,credit_card,İzmir
+1005,4,2024-02-24,completed,paypal,Bursa
+1006,6,2024-03-11,completed,debit_card,Antalya
+1007,7,2024-03-28,returned,paypal,İzmir
+1008,8,2024-04-15,completed,credit_card,Ankara
+1009,9,2024-05-02,completed,credit_card,İstanbul
+1010,11,2024-05-20,completed,debit_card,İzmir
+1011,12,2024-06-07,completed,credit_card,New York
+1012,13,2024-06-22,completed,paypal,Madrid
+1013,14,2024-07-09,completed,credit_card,Berlin
+1014,2,2024-07-25,completed,debit_card,Ankara
+1015,9,2024-08-13,completed,credit_card,İstanbul
+1016,1,2024-08-29,returned,credit_card,İstanbul
+1017,6,2024-09-16,completed,paypal,Antalya
+1018,11,2024-10-04,completed,debit_card,İzmir
+1019,8,2024-10-21,completed,credit_card,Ankara
+1020,7,2024-11-08,completed,paypal,İzmir
+1021,999,2024-11-22,completed,credit_card,İstanbul
+1022,3,2024-12-05,completed,debit_card,İzmir
+1023,13,2024-12-19,completed,credit_card,Madrid
+1024,9,2024-12-27,completed,paypal,İstanbul

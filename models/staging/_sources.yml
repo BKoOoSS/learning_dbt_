@@ -1,0 +1,61 @@
+version: 2
+
+# ---------------------------------------------------------------------------
+# sources.yml = "verim nereden geliyor?"
+#
+# dbt modelleri genelde `ref()` ile birbirine bağlanır. Ama dbt'nin
+# ÜRETMEDİĞİ, dışarıdan gelen tablolar için `source()` kullanılır.
+# Burada kaynak = seed ile yüklediğimiz raw şeması.
+#
+# Kullanım:  select * from {{ source('raw', 'raw_orders') }}
+# Kazancı:   - lineage (soy ağacı) grafiğinde görünür
+#            - source freshness testi yapılabilir
+#            - tablo adı değişirse tek yerden düzeltilir
+# ---------------------------------------------------------------------------
+# DİKKAT - öğrenmenin can alıcı noktası:
+#
+# dbt, custom schema verildiğinde adı `<hedef_şema>_<custom_schema>` olarak üretir.
+# profiles.yml'de hedef şema = "main", dbt_project.yml'de seeds için +schema = "raw"
+#   => seed tabloları gerçekte `main_raw` şemasına yazılır.
+#
+# `source()` ise şema adını OLDUĞU GİBİ kullanır, birleştirme yapmaz.
+# Bu yüzden burada "raw" yazsaydık dbt `dev.raw.raw_orders` arar ve bulamazdı.
+#
+# target.schema kullanarak hedef şema değişse bile doğru kalmasını sağlıyoruz.
+sources:
+  - name: raw
+    description: "Kaynak sistemden gelen ham veri (bu projede dbt seed ile üretiliyor)."
+    schema: "{{ target.schema ~ '_raw' }}"
+    tables:
+      - name: raw_customers
+        description: "Ham müşteri listesi."
+        columns:
+          - name: customer_id
+            description: "Müşterinin birincil anahtarı."
+            data_tests:
+              - unique
+              - not_null
+
+      - name: raw_products
+        description: "Ham ürün kataloğu."
+        columns:
+          - name: product_id
+            data_tests:
+              - unique
+              - not_null
+
+      - name: raw_orders
+        description: "Ham sipariş başlıkları."
+        columns:
+          - name: order_id
+            data_tests:
+              - unique
+              - not_null
+
+      - name: raw_order_items
+        description: "Sipariş satırları (bir sipariş birden çok satır içerir)."
+        columns:
+          - name: order_item_id
+            data_tests:
+              - unique
+              - not_null

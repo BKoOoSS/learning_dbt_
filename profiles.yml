@@ -1,0 +1,31 @@
+# ---------------------------------------------------------------------------
+# profiles.yml = "dbt hangi veritabanına bağlanacak?"
+#
+# Bu dosya normalde ~/.dbt/profiles.yml içinde durur ve git'e gitmez.
+# Öğrenmeyi kolaylaştırmak için proje kökünde tuttuk.
+# dbt'nin bu dosyayı görmesi için komutları şu şekilde çalıştır:
+#
+#   $env:DBT_PROFILES_DIR = "."
+#   dbt debug
+#
+# (Kısayol: .\dbt.ps1 debug  -> bu değişkeni otomatik ayarlar)
+# ---------------------------------------------------------------------------
+learning_dbt:
+  target: dev
+  outputs:
+
+    # Geliştirme ortamı: tek dosyalık DuckDB veritabanı.
+    # DuckDB bir sunucu gerektirmez; dev.duckdb dosyası tüm veritabanıdır.
+    dev:
+      type: duckdb
+      path: "dev.duckdb"
+      schema: main
+      threads: 4
+
+    # Örnek: ileride aynı modelleri başka bir dosyada denemek istersen
+    #   dbt run --target deneme
+    deneme:
+      type: duckdb
+      path: "deneme.duckdb"
+      schema: main
+      threads: 2

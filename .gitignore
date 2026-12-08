@@ -1,0 +1,32 @@
+# dbt'nin ürettiği dosyalar
+target/
+dbt_packages/
+logs/
+*.log
+
+# Doğrulama scripti çıktısı
+_build.log
+_deps.log
+_last_dbt_output.txt
+
+# Üretilen sertifika paketi (sertifika_duzelt.py ile yeniden üretilir)
+certs/
+
+# DuckDB veritabanı dosyaları (veri her zaman yeniden üretilebilir)
+*.duckdb
+*.duckdb.wal
+
+# Python sanal ortamı
+.venv/
+__pycache__/
+*.pyc
+
+# Kişisel dbt ayarları
+.user.yml
+.env
+
+# Editör dosyaları
+.vscode/
+.idea/
+.DS_Store
+dbt_internal_packages/

@@ -1,0 +1,53 @@
+# ---------------------------------------------------------------------------
+# dbt projesinin kimlik kartı.
+# dbt her komutta önce bu dosyayı okur: proje adı, profil adı, klasör yolları
+# ve varsayılan materyalizasyon ayarları burada tanımlanır.
+# ---------------------------------------------------------------------------
+name: 'learning_dbt'
+version: '1.0.0'
+config-version: 2
+
+# profiles.yml içindeki hangi bağlantı bloğunun kullanılacağı
+profile: 'learning_dbt'
+
+# dbt'nin dosyaları arayacağı klasörler
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+# `dbt clean` komutunun sileceği klasörler
+clean-targets:
+  - "target"
+  - "dbt_packages"
+  - "logs"
+
+# ---------------------------------------------------------------------------
+# Model ayarları: klasör adı = katman adı.
+# +schema ile her katman kendi şemasına yazılır (raw / staging / intermediate / marts).
+# ---------------------------------------------------------------------------
+models:
+  learning_dbt:
+
+    staging:
+      +materialized: view
+      +schema: staging
+
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+
+    marts:
+      +materialized: table
+      +schema: marts
+
+# Seed (CSV) dosyaları `raw` şemasına yazılsın: kaynak sistemimizin yerine geçecek.
+seeds:
+  learning_dbt:
+    +schema: raw
+
+snapshots:
+  learning_dbt:
+    +target_schema: snapshots

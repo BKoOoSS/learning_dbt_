@@ -1,0 +1,145 @@
+version: 2
+
+models:
+
+  # =========================================================================
+  # STAGING TESTLERİ
+  # =========================================================================
+  - name: stg_customers
+    description: "Temizlenmiş müşteri listesi. Staging katmanı: iş mantığı yok."
+    columns:
+      - name: customer_id
+        description: "Birincil anahtar."
+        data_tests:
+          - unique
+          - not_null
+      - name: email
+        data_tests:
+          - not_null
+
+  - name: stg_orders
+    description: "Temizlenmiş sipariş başlıkları."
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['completed', 'cancelled', 'returned']
+
+  - name: stg_order_items
+    description: "Sipariş satırları + net tutar hesabı."
+    columns:
+      - name: order_item_id
+        data_tests:
+          - unique
+          - not_null
+      - name: quantity
+        data_tests:
+          - not_null
+
+  - name: stg_products
+    description: "Temizlenmiş ürün kataloğu."
+    columns:
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+
+  # =========================================================================
+  # INTERMEDIATE TESTLERİ
+  # =========================================================================
+  - name: int_order_items_enriched
+    description: "Sipariş satırı + sipariş + ürün bilgisi birleşik."
+    columns:
+      - name: order_item_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_orders_aggregated
+    description: "Sipariş düzeyinde toplanmış tutarlar."
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: revenue_amount
+        data_tests:
+          - not_null
+
+  # =========================================================================
+  # MARTS TESTLERİ
+  # =========================================================================
+  - name: dim_customers
+    description: "Müşteri boyutu: segment, yaşam boyu ciro, sipariş sayıları."
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_segment
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['VIP', 'Sadık', 'Yeni', 'Sipariş Yok']
+
+  - name: dim_products
+    description: "Ürün boyutu: kategori, fiyat, satış performansı."
+    columns:
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_orders
+    description: "Sipariş fact tablosu."
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+              config:
+                # Bilerek bozuk veri koyduk (customer_id = 999):
+                # bu testin ilk çalıştırmada HATA vermesi normaldir.
+                severity: warn
+
+  - name: fact_order_items
+    description: "Sipariş satırı fact tablosu (en granüler seviye)."
+    # KOMBİNASYON TESTİ - dış paketten (dbt_utils). DİKKAT: bu test KOLON
+    # seviyesinde değil, MODEL seviyesinde tanımlanır. "unique" tek kolon
+    # içindir; bu ise ikisinin BİRLİKTE tekrar etmediğini kontrol eder.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - order_id
+              - product_id
+    columns:
+      - name: order_item_id
+        data_tests:
+          - unique
+          - not_null
+      - name: product_id
+        data_tests:
+          - not_null
+      - name: net_amount
+        data_tests:
+          # macros/test_positive_values.sql içindeki KENDİ yazdığımız test.
+          - positive_values
+
+
+

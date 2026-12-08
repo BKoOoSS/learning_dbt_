@@ -1,0 +1,13 @@
+product_id,product_name,category,unit_price,is_active,created_at
+101,Kablosuz Kulaklık,Elektronik,1499.90,true,2023-11-01
+102,Mekanik Klavye,Elektronik,2199.00,true,2023-11-15
+103,27 inch Monitör,Elektronik,8999.50,true,2023-12-02
+104,USB-C Hub,Aksesuar,749.00,true,2023-12-20
+105,Deri Cüzdan,Aksesuar,459.90,true,2024-01-08
+106,Termos 500ml,Ev & Yaşam,329.00,true,2024-01-19
+107,Masa Lambası,Ev & Yaşam,689.75,true,2024-02-06
+108,Sırt Çantası,Aksesuar,1299.00,true,2024-03-03
+109,Bluetooth Hoparlör,Elektronik,1099.00,false,2024-03-27
+110,Not Defteri,Ofis,129.90,true,2024-04-15
+111,Kalem Seti,Ofis,189.50,true,2024-05-02
+112,Koşu Ayakkabısı,Giyim,2499.00,true,2024-06-10

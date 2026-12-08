@@ -1,0 +1,16 @@
+customer_id,first_name,last_name,email,country,city,signup_date,is_active
+1,Ayşe,Yılmaz,ayse.yilmaz@example.com,Türkiye,Antalya,2024-01-05,true
+2,Mehmet,Demir,mehmet.demir@example.com,Türkiye,Ankara,2024-01-11,true
+3,Zeynep,Kaya,zeynep.kaya@example.com,Türkiye,İzmir,2024-02-02,true
+4,Ali,Çelik,ali.celik@example.com,Türkiye,Bursa,2024-02-18,true
+5,Fatma,Şahin,fatma.sahin@example.com,Türkiye,İstanbul,2024-03-07,false
+6,Can,Öztürk,can.ozturk@example.com,Türkiye,Antalya,2024-03-21,true
+7,Elif,Arslan,elif.arslan@example.com,Türkiye,İzmir,2024-04-09,true
+8,Burak,Doğan,burak.dogan@example.com,Türkiye,Ankara,2024-05-14,true
+9,Selin,Koç,selin.koc@example.com,Türkiye,İstanbul,2024-06-01,true
+10,Emre,Yıldız,emre.yildiz@example.com,Türkiye,Konya,2024-06-25,false
+11,Deniz,Aydın,deniz.aydin@example.com,Türkiye,İzmir,2024-07-30,true
+12,John,Smith,john.smith@example.com,USA,New York,2024-02-11,true
+13,Maria,Garcia,maria.garcia@example.com,Spain,Madrid,2024-04-22,true
+14,Lukas,Müller,lukas.mueller@example.com,Germany,Berlin,2024-08-03,true
+15,,Eksik,eksik.kayit@example.com,Türkiye,İstanbul,2024-09-12,true
