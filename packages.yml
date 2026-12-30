@@ -1,33 +1,21 @@
 # ---------------------------------------------------------------------------
-# packages.yml — dış dbt paketleri (isteğe bağlı)
+# packages.yml — dış dbt paketleri
 #
-# Bu proje TAMAMEN dışa bağımlı olmadan çalışsın diye paketler kapalı tutuldu.
-# Çünkü `dbt deps` hub.getdbt.com'a bağlanır; kurumsal ağlarda SSL sertifika
-# hatası verebilir (bu makinede veriyor: CERTIFICATE_VERIFY_FAILED).
+# `dbt deps` hub.getdbt.com'a bağlanır; kurumsal ağda TLS inspection olduğu için
+# SSL sertifika hatası verebilir (bu makinede veriyor: CERTIFICATE_VERIFY_FAILED).
 #
-# Paketleri kullanmak istersen aşağıdaki satırların başındaki # işaretlerini
-# kaldır ve şunu çalıştır:
+# Çalıştırmak için:
 #
+#     .venv\Scripts\python.exe certifi_yamala.py      (bir kez - kalıcı çözüm)
 #     dbt deps
 #
-# SSL hatası alırsan sertifika dosyasını göster:
+# Alternatif (o pencere için):  .\dbt.cmd deps        (REQUESTS_CA_BUNDLE'ı ayarlar)
 #
-#     $env:REQUESTS_CA_BUNDLE = "C:\yol\sirket-sertifikasi.crt"
-#     dbt deps
+# Detay: README.md -> "Kurumsal ağ / sertifika sorunu" bölümü
 # ---------------------------------------------------------------------------
 
 packages:
-  # dbt_utils: hazır makro ve test kutuphanesi.
-  # Ornek: unique_combination_of_columns testi (models/marts/_marts.yml icinde kullaniliyor)
-  #
-  # KURULUM:  dbt deps
-  #
-  # NOT: Bu makinede sirket agi TLS trafigini cozuyor (CRYPTTECH VATOS DLP CA 3)
-  # ve `dbt deps` dogrudan calismiyor. Cozum:
-  #
-  #     python sertifika_duzelt.py         (bir kez)
-  #     .\dbt.cmd deps                     (dbt.cmd sertifikayi otomatik ayarlar)
-  #
+  
   # Detay: README.md -> "Kurumsal ag / sertifika sorunu" bolumu
   - package: dbt-labs/dbt_utils
     version: [">=1.1.0", "<2.0.0"]

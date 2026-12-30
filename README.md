@@ -198,6 +198,34 @@ Doğrulandı: `dbt deps` → `Installed dbt-labs/dbt_utils 1.4.2`, `DEPS_EXIT=0`
 > ```
 > Bu kullanıcı düzeyinde bir ayardır, yönetici hakkı gerektirmez.
 
+### `dbt deps` yine de hata veriyorsa: `certifi` listesini kalıcı olarak yamala
+
+`dbt.cmd` sertifikayı **sadece o PowerShell penceresi** için ayarlar. VS Code
+görevi, `_build_all.cmd` benzeri bir kısayol veya doğrudan `dbt deps` çağrısı bu
+değişkeni görmez ve hata geri gelir:
+
+```
+External connection exception occurred: HTTPSConnectionPool(host='hub.getdbt.com', port=443):
+Max retries exceeded with url: /api/v1/index.json (Caused by SSLError(SSLCertVerificationError(
+1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate
+```
+
+Kalıcı çözüm: sanal ortamdaki `certifi` listesinin üzerine kurumsal paketi yaz.
+Böylece `REQUESTS_CA_BUNDLE` hiç gerekmez.
+
+```powershell
+.venv\Scripts\python.exe certifi_yamala.py    # 113 CA -> 203 CA, cacert.pem.orig yedeklenir
+dbt deps                                      # artık ortam değişkeni olmadan çalışır
+```
+
+Doğrulanmış sonuç: `hub.getdbt.com -> HTTP 200`, `dbt deps -> Installed from version 1.4.2`.
+
+> `certifi` paketi güncellenirse `cacert.pem` yerine yenisi gelir; aynı script'i
+> tekrar çalıştırmak yeterlidir (`certifi` güncellemesi pip install sırasında olur).
+
+Aynı durum `pypi.org` için de geçerlidir: `hub.getdbt.com` ve `pypi.org` ikisi de
+DLP cihazı tarafından yeniden imzalandığı için tek paket ikisini de kapsar.
+
 ### PowerShell "running scripts is disabled" hatası
 
 Ayrı ve gerçek bir kısıt: `Set-ExecutionPolicy` tüm seviyelerde **`Undefined`**.
@@ -762,13 +790,16 @@ dosyanın `.sql` uzantılı olmaması.
 **dosya adından** alır, klasörden değil. Birini yeniden adlandır.
 
 ### `dbt deps` → `SSLCertVerificationError / unable to get local issuer certificate`
-Kurumsal ağdaki sertifika sorunu. Bu proje dış paket kullanmadığı için **gerek yok**.
-Yine de gerekiyorsa:
+Kurumsal ağdaki sertifika sorunu (`CRYPTTECH VATOS DLP CA 3`). Üç kademeli çözüm:
+
 ```powershell
-$env:REQUESTS_CA_BUNDLE = "C:\yol\sirket-sertifikasi.crt"
-dbt deps
+.venv\Scripts\python.exe sertifika_duzelt.py   # 1) paketi üret (bir kez)
+.\dbt.cmd deps                                 # 2) dbt.cmd değişkeni kendisi ayarlar
+.venv\Scripts\python.exe certifi_yamala.py     # 3) kalıcı: certifi listesini yamalar
+dbt deps                                       #    artık değişkensiz de çalışır
 ```
-(`uv` için `--system-certs` benzer işi yapar.)
+
+(`uv` ile kurulum yapıyorsan `--system-certs` benzer işi yapar.)
 
 ### `dbt` komutu tanınmıyor
 Sanal ortam aktive edilmemiş. `.venv\Scripts\Activate.ps1` çalıştır ya da
@@ -827,6 +858,8 @@ Bu projeyi bitirdiğinde sırayla denemen gerekenler:
 | `dbt.cmd` | `dbt`'yi doğru ortamla çalıştırır: `.\dbt.cmd run` |
 | `sorgula.py` | DuckDB'ye SQL atıp sonucu tablo olarak gösterir |
 | `run_dbt.py` | dbt'yi Python'dan çağırır, çıktıyı `_last_dbt_output.txt`'ye yazar |
+| `sertifika_duzelt.py` | Windows deposundaki şirket CA'larını `certs\kurumsal-ca-bundle.pem` içine ekler |
+| `certifi_yamala.py` | Bu paketi sanal ortamdaki `certifi\cacert.pem` üzerine yazar — `dbt deps` artık değişkensiz çalışır |
 | `_build_all.cmd` | Kurulum doğrulaması: build + snapshot + docs + sorgu, hepsi log'a |
 
 ---
